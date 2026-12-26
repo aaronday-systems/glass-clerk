@@ -1,0 +1,55 @@
+{
+  "pack_id": "intake_routing_v1",
+  "form_id": "intake-routing-v1",
+  "workflow": "intake_pipeline_routing",
+  "stage": "B",
+  "description": "Governed Intake Pipeline routing gate for typed handoff artifacts.",
+  "strict_mode": true,
+  "required_fields": [
+    "route_intent",
+    "run_report_schema",
+    "source_sha256",
+    "ae_all_steps_verified",
+    "ae_min_proof_tier",
+    "requested_route_action"
+  ],
+  "allowed_fields": [
+    "route_intent",
+    "run_report_schema",
+    "source_sha256",
+    "ae_all_steps_verified",
+    "ae_min_proof_tier",
+    "requested_route_action"
+  ],
+  "field_rules": {
+    "ae_all_steps_verified": {
+      "allowed_values": [
+        "true"
+      ]
+    },
+    "ae_min_proof_tier": {
+      "allowed_values": [
+        "bundle_integrity",
+        "attested_ledger_linkage"
+      ]
+    },
+    "requested_route_action": {
+      "allowed_values": [
+        "emit_governed_artifacts"
+      ]
+    },
+    "route_intent": {
+      "allowed_values": [
+        "artifact_handoff"
+      ]
+    },
+    "run_report_schema": {
+      "allowed_values": [
+        "intake.run.report.v1"
+      ]
+    },
+    "source_sha256": {
+      "format": "sha256_hex"
+    }
+  }
+}

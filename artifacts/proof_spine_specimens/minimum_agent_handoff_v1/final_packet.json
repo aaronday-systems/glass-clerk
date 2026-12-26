@@ -1,0 +1,65 @@
+{
+  "chain_of_custody": {
+    "action_result": {
+      "path": "action_result.json",
+      "sha256": "8a3350d1aac1a3802df5b9144fd967189ac602df0afd072f61baebb0c5638a55"
+    },
+    "authority_assertion": {
+      "assertion": "approved_for_handoff",
+      "authority_id": "operator_reviewer_v1",
+      "authority_policy_sha256": "3984ca62dc9ca7d26ce6fc9e267d9222ccfbcc498ed1449e61a2f08da84ed212",
+      "path": "authority_assertion.json",
+      "purpose": "postflight_acceptance",
+      "scope": "agent_result_handoff",
+      "sha256": "67837a3941b40a96f300c5da8da723344ad21d3c99a4aa35e333a272bb22551a"
+    },
+    "instruction": {
+      "path": "instruction.json",
+      "sha256": "9bce3fa99f54883b31a6d5624f42d7cf5bf0e2663e68a41a84fd4fe00100f998"
+    },
+    "output_artifact": {
+      "path": "output_artifact.json",
+      "sha256": "bee39f9ec78f529eee1b91df7fff5aa0e7401a1b47e7e176ddaf67cd99ce7ea3"
+    },
+    "postflight_decision": {
+      "path": "postflight_decision.json",
+      "sha256": "1c0aba9a52cf9ce713111278d612fde45353725dca0c64490c480caf8d8180f4"
+    },
+    "preflight_decision": {
+      "path": "preflight_decision.json",
+      "sha256": "7427d1e10b91fd20be895acb23508f92d8440a9dd01d4e8627f18848f442a683"
+    },
+    "verification_result": {
+      "gate": "allow",
+      "path": "verification_result.json",
+      "sha256": "570c4379727ed6f59947b3f2b677dffcc0383a2033f7025c0a4401f2f75deb1f",
+      "validator_spec": "attestation_engine.evidence_validator.v1",
+      "verified": true
+    }
+  },
+  "claim_boundaries": {
+    "not_supported": [
+      "semantic_truth_of_agent_output",
+      "global_non_bypassability",
+      "live_external_attestation_engine_verification",
+      "business_correctness"
+    ],
+    "supported": [
+      "instruction_hash_binding",
+      "output_artifact_hash_binding",
+      "claim_boundary_declared",
+      "authority_scope_checked"
+    ]
+  },
+  "decision": "allow",
+  "not_orchestration": "Orchestrators route tasks; Proof Spine decides whether a machine-made result can be passed on with evidence and refusal state.",
+  "reason_code": "PASS",
+  "refusal_state": {
+    "reasons": [],
+    "refused": false
+  },
+  "scenario_id": "minimum_agent_handoff_v1",
+  "sentence": "Proof Spine is chain of custody for AI-agent work: every result carries evidence, claim limits, approvals, and refusals.",
+  "spec": "proof_spine.final_packet.v1",
+  "variant": "allow"
+}

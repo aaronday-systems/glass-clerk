@@ -1,0 +1,10 @@
+{
+  "cases_total": 15,
+  "control_status": "PASS",
+  "false_allow": 0,
+  "false_allow_rate": 0,
+  "false_deny": 0,
+  "false_deny_rate": 0,
+  "pack_id": "vendor_onboarding_b_global_v1",
+  "pass_rate": 1
+}

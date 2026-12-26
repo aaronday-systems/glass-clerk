@@ -1,0 +1,59 @@
+{
+  "allowed_commands": [
+    [
+      "echo",
+      "create_vendor_record"
+    ]
+  ],
+  "blocking_enforced": true,
+  "command_policy": {
+    "policy_hash": "97c4b8555210f34ff19b7bce605ddbb6770f788618e7c0f095bfa871d2029838",
+    "policy_id": "explicit",
+    "rules": [
+      {
+        "argv": [
+          "echo",
+          "create_vendor_record"
+        ],
+        "match_mode": "exact"
+      }
+    ],
+    "spec": "glass_clerk_mech_command_policy_v1"
+  },
+  "details": {
+    "command": [
+      "echo",
+      "create_vendor_record"
+    ],
+    "cwd": "/",
+    "environment_keys": [
+      "LANG",
+      "LC_ALL",
+      "PATH",
+      "PYTHONIOENCODING",
+      "PYTHONNOUSERSITE",
+      "PYTHONSAFEPATH"
+    ],
+    "error_code": null,
+    "executed": true,
+    "executed_command": [
+      "/bin/echo",
+      "create_vendor_record"
+    ],
+    "exit_code": 0,
+    "requested": true,
+    "resolved_executable_path": "/bin/echo",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_truncated": false,
+    "stdout_bytes": 21,
+    "stdout_sha256": "a3b3ea00b3ce6e71b9303a0a9c3771d634410f2c39445a6228388c6b3f409c78",
+    "stdout_truncated": false,
+    "succeeded": true,
+    "timed_out": false,
+    "timeout_s": 5
+  },
+  "mech_decision_at_execution": "allow",
+  "spec": "glass_clerk_mech_action_wrapper_result_v1",
+  "status": "succeeded"
+}

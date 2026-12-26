@@ -1,0 +1,15 @@
+{
+  "artifact_verified": true,
+  "authorization_decision": "allow",
+  "bundle_path": "mech_bound_bundle.json",
+  "gate_decision": "PASS",
+  "gate_scope": "side_effect_authority",
+  "mech_spec": "glass_clerk_mech_gate_v2",
+  "observed_bundle_sha256": "d674767e7bb68772e2515f43b35a5937b2bc14fbd53ea285de773ba51044cce1",
+  "observed_control_status": "PASS",
+  "observed_false_allow": 0,
+  "observed_pack_id": "vendor_onboarding_b_global_v1",
+  "observed_verified": true,
+  "reason_code": "PASS",
+  "side_effect_authorized": false
+}

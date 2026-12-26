@@ -1,0 +1,22 @@
+{
+  "pack_id": "vendor_onboarding_a_v1",
+  "form_id": "vendor-onboarding-v1",
+  "workflow": "vendor_onboarding",
+  "stage": "A",
+  "description": "Stage A schema gate for vendor onboarding: strict required/allowed fields only.",
+  "strict_mode": true,
+  "required_fields": [
+    "company_name",
+    "tax_id",
+    "country_code",
+    "billing_email"
+  ],
+  "allowed_fields": [
+    "company_name",
+    "tax_id",
+    "country_code",
+    "billing_email",
+    "contact_name",
+    "payment_terms"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "bundle_sha256": "881bf7c32c404d6a1712d967f614d6f42b7fa99bee77a80cc7c790667b5872f0",
+  "checks": [
+    {
+      "detail": "observed action status=completed",
+      "id": "proof_spine.action_completed",
+      "ok": true
+    },
+    {
+      "detail": "declared output hash must equal the observed output hash",
+      "id": "proof_spine.output_hash_binding",
+      "ok": true
+    },
+    {
+      "detail": "an observed output artifact hash is required",
+      "id": "proof_spine.output_observed",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "evidence_root_sha256": "85d13bbbfc5a436d96aafbceb87fca08fff135e996e04120d89e2c994b2a914b",
+  "execution_id": "exec-proof-spine-specimen-001",
+  "gate": "allow",
+  "payment_leaf_sha256": [],
+  "spec": "VerificationResult_v1",
+  "validator_spec": "attestation_engine.evidence_validator.v1",
+  "verified": true
+}

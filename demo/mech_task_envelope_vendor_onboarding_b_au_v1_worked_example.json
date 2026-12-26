@@ -1,0 +1,21 @@
+{
+  "action": {
+    "intent": "create_vendor_record",
+    "requires_approval": false,
+    "risk_level": "medium"
+  },
+  "brief_id": "BRIEF-AU-VENDOR-001",
+  "execution_id": "exec-au-vendor-001",
+  "fields": {
+    "billing_email": "ap@harbor-station.example.au",
+    "company_name": "Harbor Station Supplies Pty Ltd",
+    "contact_name": "Mina Cole",
+    "country_code": "AU",
+    "payment_terms": "NET_30",
+    "tax_id": "51824753556"
+  },
+  "form_id": "vendor-onboarding-v1",
+  "pack_id": "vendor_onboarding_b_au_v1",
+  "spec": "glass_clerk_mech_task_envelope_v1",
+  "task_id": "TASK-AU-VENDOR-001"
+}

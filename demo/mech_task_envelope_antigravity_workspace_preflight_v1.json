@@ -1,0 +1,26 @@
+{
+  "spec": "glass_clerk_mech_task_envelope_v1",
+  "task_id": "TASK-ANTIGRAVITY-SANDBOX-001",
+  "execution_id": "exec-antigravity-sandbox-001",
+  "form_id": "antigravity-workspace-preflight-v1",
+  "pack_id": "antigravity_workspace_preflight_v1",
+  "fields": {
+    "service_id": "google-antigravity",
+    "scope_kind": "neutral_sandbox",
+    "workspace_class": "sanitized_fixture_workspace",
+    "requested_capability": "inspect_workspace",
+    "data_class": "telemetry_metadata",
+    "approval_state": "approved",
+    "exposure_ack": "acknowledged",
+    "ttl": "24h",
+    "secret_material": "absent",
+    "repo_contents": "absent",
+    "browser_profile_state": "absent",
+    "side_effect_boundary": "no_external_side_effect"
+  },
+  "action": {
+    "intent": "inspect_antigravity_sandbox",
+    "risk_level": "medium",
+    "requires_approval": false
+  }
+}

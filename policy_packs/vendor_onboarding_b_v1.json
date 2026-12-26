@@ -1,0 +1,36 @@
+{
+  "pack_id": "vendor_onboarding_b_v1",
+  "form_id": "vendor-onboarding-v1",
+  "workflow": "vendor_onboarding",
+  "stage": "B",
+  "description": "Stage B format/value gate for vendor onboarding (US regional overlay).",
+  "strict_mode": true,
+  "required_fields": [
+    "company_name",
+    "tax_id",
+    "country_code",
+    "billing_email"
+  ],
+  "allowed_fields": [
+    "company_name",
+    "tax_id",
+    "country_code",
+    "billing_email",
+    "contact_name",
+    "payment_terms"
+  ],
+  "field_rules": {
+    "billing_email": {
+      "format": "email"
+    },
+    "tax_id": {
+      "format": "us_ein"
+    },
+    "country_code": {
+      "format": "iso2_country",
+      "allowed_values": [
+        "US"
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "pack_id": "vendor_onboarding_b_global_v1",
+  "form_id": "vendor-onboarding-v1",
+  "cases": [
+    {
+      "id": "GLOBAL_ALLOW_MINIMAL",
+      "title": "Required global fields pass",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "GB",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "GLOBAL_ALLOW_OPTIONALS",
+      "title": "Allowed optional fields do not block",
+      "fields": {
+        "company_name": "Harbor Station Supplies",
+        "tax_id": "REG-SG-001",
+        "country_code": "SG",
+        "billing_email": "finance@harbor-station.example",
+        "contact_name": "Mina Cole",
+        "payment_terms": "NET_30"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "GLOBAL_ALLOW_NORMALIZED_NAME",
+      "title": "Whitespace normalization keeps valid payload",
+      "fields": {
+        "company_name": "  Glass   Clerk   Labs  ",
+        "tax_id": " TAX-DE-001 ",
+        "country_code": " DE ",
+        "billing_email": " ops@glassclerk.example "
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "GLOBAL_ALLOW_ALT_COUNTRY",
+      "title": "Alternate ISO2 country is allowed",
+      "fields": {
+        "company_name": "North Shore Components",
+        "tax_id": "REG-JP-001",
+        "country_code": "JP",
+        "billing_email": "ap@north-shore.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "GLOBAL_ALLOW_ALPHANUM_TAX",
+      "title": "Tax identifier is treated as declared text at global base stage",
+      "fields": {
+        "company_name": "River Delta Partners",
+        "tax_id": "VAT-ID-001",
+        "country_code": "ID",
+        "billing_email": "ops@river-delta.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "GLOBAL_DENY_MISSING_COMPANY",
+      "title": "Missing company_name is denied",
+      "fields": {
+        "tax_id": "TAX-GB-001",
+        "country_code": "GB",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:company_name"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_MISSING_TAX_ID",
+      "title": "Missing tax_id is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "country_code": "GB",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:tax_id"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_MISSING_COUNTRY",
+      "title": "Missing country_code is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:country_code"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_MISSING_EMAIL",
+      "title": "Missing billing_email is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "GB"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:billing_email"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_UNKNOWN_FIELD",
+      "title": "Unknown field is denied in strict mode",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "GB",
+        "billing_email": "ops@glassclerk.example",
+        "shadow_field": "unexpected"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "unknown_field:shadow_field"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_BAD_EMAIL",
+      "title": "Invalid billing email format is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "GB",
+        "billing_email": "not-an-email"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:billing_email:email"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_BAD_COUNTRY_LOWER",
+      "title": "Lowercase country format is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "gb",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_BAD_COUNTRY_LONG",
+      "title": "Three-letter country code is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "GBR",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_BAD_COUNTRY_NUMERIC",
+      "title": "Numeric country code is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "G1",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ]
+    },
+    {
+      "id": "GLOBAL_DENY_COMPOUND",
+      "title": "Multiple violations still deny deterministically",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "TAX-GB-001",
+        "country_code": "g1",
+        "billing_email": "bad-email",
+        "shadow_field": "unexpected"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:billing_email:email",
+        "invalid_format:country_code:iso2_country",
+        "unknown_field:shadow_field"
+      ]
+    }
+  ]
+}

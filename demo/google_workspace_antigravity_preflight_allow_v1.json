@@ -1,0 +1,34 @@
+{
+  "spec": "control_plane.external_service_preflight_receipt.v1",
+  "gate_id": "google-workspace-antigravity-sandbox-001",
+  "service_id": "google-antigravity",
+  "provider": "google_workspace",
+  "action": "connect",
+  "allowed": true,
+  "status": "allowed",
+  "ttl": "1h",
+  "acknowledge_exposure": true,
+  "data_classes": [
+    {
+      "data_class": "telemetry_metadata"
+    }
+  ],
+  "scope": [
+    {
+      "kind": "google_drive_folder",
+      "provider": "google_workspace",
+      "resource_id": "gdrive-folder-antigravity-sandbox-001",
+      "flags": [
+        "disposable_workspace"
+      ]
+    }
+  ],
+  "source_snapshot": {
+    "spec": "GoogleWorkspaceAntigravityPreflightSnapshot_v1",
+    "workspace_class": "sanitized_fixture_workspace",
+    "drive_scope": "single_disposable_folder",
+    "browser_profile_state": "not_exposed",
+    "repo_contents": "not_exposed",
+    "secret_material": "not_exposed"
+  }
+}

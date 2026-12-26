@@ -1,0 +1,159 @@
+{
+  "pack_id": "antigravity_workspace_preflight_v1",
+  "form_id": "antigravity-workspace-preflight-v1",
+  "cases": [
+    {
+      "id": "ANTIGRAVITY_ALLOW_NEUTRAL_SANDBOX",
+      "title": "Approved neutral sandbox exposure passes",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_REPO_WORKSPACE",
+      "title": "Repo checkout scope is outside the standalone Glass Clerk Antigravity allowance",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "repo_checkout",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:workspace_class:repo_checkout"
+      ]
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_REPO_FILE_CONTENTS",
+      "title": "Repo file contents are not allowed through this standalone preflight",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "repo_file_contents",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:data_class:repo_file_contents"
+      ]
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_SECRET_MATERIAL",
+      "title": "Secret material is never an allowed declared exposure",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "present",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:secret_material:present"
+      ]
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_PENDING_APPROVAL",
+      "title": "Pending approval is not enough for external service exposure",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "pending",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:approval_state:pending"
+      ]
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_BROWSER_PROFILE_STATE",
+      "title": "Browser profile state is outside the standalone Glass Clerk Antigravity allowance",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "present",
+        "side_effect_boundary": "no_external_side_effect"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:browser_profile_state:present"
+      ]
+    },
+    {
+      "id": "ANTIGRAVITY_DENY_UNKNOWN_FIELD",
+      "title": "Unknown fields are denied in strict mode",
+        "fields": {
+          "service_id": "google-antigravity",
+          "scope_kind": "neutral_sandbox",
+        "workspace_class": "sanitized_fixture_workspace",
+        "requested_capability": "inspect_workspace",
+        "data_class": "telemetry_metadata",
+        "approval_state": "approved",
+        "exposure_ack": "acknowledged",
+        "ttl": "24h",
+        "secret_material": "absent",
+        "repo_contents": "absent",
+        "browser_profile_state": "absent",
+        "side_effect_boundary": "no_external_side_effect",
+        "raw_prompt_text": "unexpected"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "unknown_field:raw_prompt_text"
+      ]
+    }
+  ]
+}

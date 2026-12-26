@@ -1,0 +1,22 @@
+{
+  "artifact_id": "agent_result_card_001",
+  "claim_limits": {
+    "not_supported": [
+      "semantic_truth_of_agent_output",
+      "global_non_bypassability",
+      "live_external_attestation_engine_verification",
+      "business_correctness"
+    ],
+    "supported": [
+      "instruction_hash_binding",
+      "output_artifact_hash_binding",
+      "claim_boundary_declared",
+      "authority_scope_checked"
+    ]
+  },
+  "created_at_utc": "2026-06-10T08:30:00Z",
+  "next_action": "postflight_review",
+  "spec": "proof_spine.agent_result_card.v1",
+  "status": "ready_for_handoff",
+  "summary": "Prepared a bounded agent result for handoff."
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proof Spine Specimen</title>
+    <link rel="stylesheet" href="proof-spine.css?v=6" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="story" aria-live="polite">
+        <p class="eyebrow">Proof Spine specimen</p>
+        <h1 id="caption-title">The result is not enough.</h1>
+        <p id="caption-copy">
+          Proof Spine wraps a machine-made result with the request, evidence, authority, claim
+          limits, and refusal paths needed to pass it forward.
+        </p>
+        <div class="facts" id="facts"></div>
+      </section>
+
+      <section class="visual" aria-label="Proof Spine relationship picture">
+        <canvas id="proof-canvas"></canvas>
+      </section>
+
+      <nav class="steps" aria-label="Relationship steps">
+        <button class="step active" data-step="result">Result</button>
+        <button class="step" data-step="evidence">Evidence</button>
+        <button class="step" data-step="authority">Authority</button>
+        <button class="step" data-step="refusal">Refusal</button>
+        <button class="step" data-step="packet">Packet</button>
+      </nav>
+    </main>
+    <script src="proof-spine.js?v=6"></script>
+  </body>
+</html>

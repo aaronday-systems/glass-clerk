@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from glass_clerk.terminal import run_terminal
+
+raise SystemExit(run_terminal())

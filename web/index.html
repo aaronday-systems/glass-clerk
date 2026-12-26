@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glass Clerk v1</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="kicker">GLASS CLERK V1</p>
+        <h1>Deterministic Form Gate</h1>
+        <p>
+          Bluegray and dusty-blue control surface for policy-first approval checks.
+        </p>
+      </header>
+
+      <section class="pitch-grid">
+        <article class="card">
+          <h2>CFO Value</h2>
+          <p>
+            Lower compliance rework and operational risk with clear allow/deny outcomes and
+            auditable decision records.
+          </p>
+        </article>
+        <article class="card">
+          <h2>CTO Mechanics</h2>
+          <p>
+            Normalize input, enforce field policy, and emit deterministic JSON results for
+            reproducible verification.
+          </p>
+        </article>
+      </section>
+
+      <section class="card console">
+        <h2>Validation Console</h2>
+
+        <label for="policy-mode">Policy Mode</label>
+        <select id="policy-mode">
+          <option value="canonical_pack" selected>Canonical pack</option>
+          <option value="manual">Manual</option>
+        </select>
+
+        <label for="form-id">Form ID</label>
+        <input id="form-id" value="vendor-onboarding-v1" />
+
+        <label for="required">Required Fields (comma-separated)</label>
+        <input id="required" value="company_name,tax_id,country_code,billing_email" />
+
+        <label for="allowed">Allowed Fields (comma-separated)</label>
+        <input id="allowed" value="company_name,tax_id,country_code,billing_email,contact_name,payment_terms" />
+
+        <label class="check-row">
+          <input id="strict" type="checkbox" checked />
+          Strict mode (deny unknown fields)
+        </label>
+
+        <label for="fields">Fields JSON</label>
+        <textarea id="fields" rows="8">{
+  "company_name": "Glass Clerk Labs",
+  "tax_id": "TAX-GB-001",
+  "country_code": "GB",
+  "billing_email": "ops@glassclerk.example"
+}</textarea>
+
+        <button id="validate">Validate</button>
+
+        <label for="output">Result</label>
+        <p id="result-status" role="status">Current inputs have not been validated.</p>
+        <pre id="output"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

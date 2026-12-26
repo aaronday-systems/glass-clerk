@@ -1,0 +1,21 @@
+{
+  "action": {
+    "intent": "create_vendor_record",
+    "requires_approval": false,
+    "risk_level": "medium"
+  },
+  "brief_id": "BRIEF-GLOBAL-VENDOR-001",
+  "execution_id": "exec-global-vendor-001",
+  "fields": {
+    "billing_email": "ap@harbor-station.example",
+    "company_name": "Harbor Station Supplies Ltd",
+    "contact_name": "Mina Cole",
+    "country_code": "GB",
+    "payment_terms": "NET_30",
+    "tax_id": "TAX-GB-001"
+  },
+  "form_id": "vendor-onboarding-v1",
+  "pack_id": "vendor_onboarding_b_global_v1",
+  "spec": "glass_clerk_mech_task_envelope_v1",
+  "task_id": "TASK-GLOBAL-VENDOR-001"
+}

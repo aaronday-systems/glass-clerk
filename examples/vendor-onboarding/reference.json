@@ -1,0 +1,50 @@
+{
+  "reconcile/error.json": {
+    "action_outcome": "succeeded",
+    "execution_started": true,
+    "reason_code": "ACTION_REPORTING_FAILED"
+  },
+  "reconcile/import.txt": [
+    "TAX-GB-001"
+  ],
+  "retry/error.json": {
+    "action_outcome": "succeeded",
+    "execution_started": true,
+    "reason_code": "ACTION_REPORTING_FAILED"
+  },
+  "retry/import.txt": [
+    "TAX-GB-001",
+    "TAX-GB-001"
+  ],
+  "allowed/gate.json": {
+    "authorization_decision": "allow",
+    "gate_decision": "PASS",
+    "side_effect_authorized": true
+  },
+  "denied/gate.json": {
+    "authorization_decision": "deny",
+    "gate_decision": "FAIL",
+    "side_effect_authorized": false
+  },
+  "inspect-only/gate.json": {
+    "authorization_decision": "deny",
+    "gate_decision": "PASS",
+    "side_effect_authorized": false
+  },
+  "controls.json": {
+    "summary": {
+      "cases_passed": 15,
+      "cases_total": 15,
+      "control_status": "PASS",
+      "false_allow": 0
+    }
+  },
+  "weakened/controls.json": {
+    "summary": {
+      "cases_passed": 13,
+      "cases_total": 15,
+      "control_status": "FAIL",
+      "false_allow": 1
+    }
+  }
+}

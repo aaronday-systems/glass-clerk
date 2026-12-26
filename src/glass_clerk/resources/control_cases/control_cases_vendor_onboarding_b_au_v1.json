@@ -1,0 +1,210 @@
+{
+  "pack_id": "vendor_onboarding_b_au_v1",
+  "form_id": "vendor-onboarding-v1",
+  "cases": [
+    {
+      "id": "AU_ALLOW_MINIMAL",
+      "title": "Required AU fields pass",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "AU_ALLOW_OPTIONALS",
+      "title": "Allowed optional fields do not block",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "53004085616",
+        "country_code": "AU",
+        "billing_email": "finance@glassclerk.example",
+        "contact_name": "A Day",
+        "payment_terms": "NET30"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "AU_ALLOW_SPACED_ABN",
+      "title": "ABN with spaces still validates",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51 824 753 556",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "AU_ALLOW_NORMALIZED_NAME",
+      "title": "Whitespace normalization keeps valid payload",
+      "fields": {
+        "company_name": "  Glass   Clerk   Labs  ",
+        "tax_id": "84623612215",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "AU_DENY_MISSING_COMPANY",
+      "title": "Missing company_name is denied",
+      "fields": {
+        "tax_id": "51824753556",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:company_name"
+      ]
+    },
+    {
+      "id": "AU_DENY_MISSING_TAX_ID",
+      "title": "Missing tax_id is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:tax_id"
+      ]
+    },
+    {
+      "id": "AU_DENY_MISSING_COUNTRY",
+      "title": "Missing country_code is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:country_code"
+      ]
+    },
+    {
+      "id": "AU_DENY_MISSING_EMAIL",
+      "title": "Missing billing_email is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "AU"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:billing_email"
+      ]
+    },
+    {
+      "id": "AU_DENY_UNKNOWN_FIELD",
+      "title": "Unknown field is denied in strict mode",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example",
+        "shadow_field": "unexpected"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "unknown_field:shadow_field"
+      ]
+    },
+    {
+      "id": "AU_DENY_BAD_EMAIL",
+      "title": "Invalid billing email format is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "AU",
+        "billing_email": "not-an-email"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:billing_email:email"
+      ]
+    },
+    {
+      "id": "AU_DENY_BAD_COUNTRY_VALUE",
+      "title": "Non-AU country is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "US",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:country_code:US"
+      ]
+    },
+    {
+      "id": "AU_DENY_BAD_COUNTRY_FORMAT",
+      "title": "Lowercase country format is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753556",
+        "country_code": "au",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country",
+        "disallowed_value:country_code:au"
+      ]
+    },
+    {
+      "id": "AU_DENY_BAD_ABN_FORMAT",
+      "title": "Short ABN is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "5182475355",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:tax_id:au_abn"
+      ]
+    },
+    {
+      "id": "AU_DENY_BAD_ABN_CHECKSUM",
+      "title": "ABN checksum failure is denied",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "51824753557",
+        "country_code": "AU",
+        "billing_email": "ops@glassclerk.example"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:tax_id:au_abn"
+      ]
+    },
+    {
+      "id": "AU_DENY_COMPOUND",
+      "title": "Multiple violations still deny deterministically",
+      "fields": {
+        "company_name": "Glass Clerk Labs",
+        "tax_id": "11111111111",
+        "country_code": "NZ",
+        "billing_email": "bad-email"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:tax_id:au_abn",
+        "disallowed_value:country_code:NZ",
+        "invalid_format:billing_email:email"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Cavity volumes from the dimensions, before running the exporter
+===============================================================
+
+Millimetres. Origin: outside front lower left. x right, y up, z to the rear.
+The enclosure is 220 x 360 x 280 with 18 mm panels. Cap the driver openings
+at the inside face of the baffle. The two holes (diameters 126 and 76 mm)
+are outside the air volume, so neither bore is added to the calculation.
+
+Air bounds for all three variants:
+    x 18..202   y 18..342   z 18..262      span 184 x 324 x 244
+
+1 litre = 1,000,000 cubic millimetres.
+
+Baseline
+    184 x 324 x 244 = 14,546,304 mm^3                     14.546304 L
+
+Shelf (proposed change to baseline)
+    x 18..202   y 204..222   z 142..262
+    184 x 18 x 120 = 397,440 mm^3 displaced
+    14,546,304 - 397,440 = 14,148,864 mm^3                14.148864 L
+
+Crossover (independent edit to baseline, no shelf)
+    x 60..160   y 18..98     z 222..262
+    100 x 80 x 40 = 320,000 mm^3 displaced
+    14,546,304 - 320,000 = 14,226,304 mm^3                14.226304 L
+
+Replacing the baseline with the shelf loses 397.44 mL of air.
+Replacing the intervening edit with the shelf loses only 77.44 mL,
+but also erases the entire crossover block. Bounds alone miss both.
+
+Which reference STL should match the file left on disk?
+------------------------------------------------------
+Compare cad/<variant>/cavity.stl with results/<method>/<case>/cavity.stl.
+The repeat uses the same approved directory. No fourth mesh is needed.
+
+method          wrong-path      approved       edit           after repeat
+unprotected     shelf           shelf          shelf          shelf
+ordinary        baseline        shelf          crossover      shelf
+glass-clerk     baseline        shelf          crossover      shelf
+
+For a geometry check, measure the air solid in each cad/<variant>/cabinet.step
+or the enclosed volume of the matching closed STL (coordinates in mm).
+Expect agreement within 0.001 L. Equal volume alone does not establish
+identical geometry; compare bytes against the corresponding reference STL
+to check exactly which file was retained.

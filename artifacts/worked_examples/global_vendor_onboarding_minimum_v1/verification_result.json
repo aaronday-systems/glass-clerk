@@ -1,0 +1,63 @@
+{
+  "bundle_sha256": null,
+  "checks": [
+    {
+      "detail": "observed false_allow=0",
+      "id": "glass_clerk.false_allow_zero",
+      "ok": true
+    },
+    {
+      "detail": "observed control_status=PASS",
+      "id": "glass_clerk.control_status_pass",
+      "ok": true
+    },
+    {
+      "detail": "control proof pack_id=vendor_onboarding_b_global_v1 envelope pack_id=vendor_onboarding_b_global_v1",
+      "id": "glass_clerk.control_proof_pack_match",
+      "ok": true
+    },
+    {
+      "detail": "control cases pack_id=vendor_onboarding_b_global_v1 envelope pack_id=vendor_onboarding_b_global_v1",
+      "id": "glass_clerk.control_cases_pack_match",
+      "ok": true
+    },
+    {
+      "detail": "control cases form_id=vendor-onboarding-v1 envelope form_id=vendor-onboarding-v1",
+      "id": "glass_clerk.control_cases_form_match",
+      "ok": true
+    },
+    {
+      "detail": "decision receipt policy identity matches pre-action selection",
+      "id": "glass_clerk.receipt_policy_match",
+      "ok": true
+    },
+    {
+      "detail": "decision receipt decision matches gate-derived pre-action decision",
+      "id": "glass_clerk.receipt_decision_match",
+      "ok": true
+    },
+    {
+      "detail": "action requested=True status=succeeded",
+      "id": "glass_clerk.action_completed",
+      "ok": true
+    },
+    {
+      "detail": "action requested=True exit_code=0",
+      "id": "glass_clerk.action_exit_zero",
+      "ok": true
+    },
+    {
+      "detail": "resolved_executable_path='/bin/echo'",
+      "id": "glass_clerk.resolved_executable_present",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "evidence_root_sha256": "ac092913ae6eeddbec289f012cdac333a61b548beb44cc9d75894ab44ebf4f2d",
+  "execution_id": "exec-global-vendor-001",
+  "gate": "allow",
+  "payment_leaf_sha256": [],
+  "spec": "VerificationResult_v1",
+  "validator_spec": "attestation_engine.evidence_validator.v1",
+  "verified": true
+}

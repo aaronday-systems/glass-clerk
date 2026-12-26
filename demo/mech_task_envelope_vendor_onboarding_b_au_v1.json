@@ -1,0 +1,18 @@
+{
+  "spec": "glass_clerk_mech_task_envelope_v1",
+  "task_id": "TASK-DEM-001",
+  "execution_id": "exec-demo-001",
+  "form_id": "vendor-onboarding-v1",
+  "pack_id": "vendor_onboarding_b_au_v1",
+  "fields": {
+    "company_name": "Glass Clerk Labs",
+    "tax_id": "51824753556",
+    "country_code": "AU",
+    "billing_email": "ops@glassclerk.example"
+  },
+  "action": {
+    "intent": "create_vendor_record",
+    "risk_level": "medium",
+    "requires_approval": false
+  }
+}

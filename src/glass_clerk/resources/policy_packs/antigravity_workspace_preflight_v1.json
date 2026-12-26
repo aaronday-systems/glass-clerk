@@ -1,0 +1,106 @@
+{
+  "pack_id": "antigravity_workspace_preflight_v1",
+  "form_id": "antigravity-workspace-preflight-v1",
+  "workflow": "antigravity_workspace_preflight",
+  "stage": "B",
+  "description": "Deterministic preflight gate for bounded Google Antigravity workspace exposure.",
+  "strict_mode": true,
+  "required_fields": [
+    "service_id",
+    "scope_kind",
+    "workspace_class",
+    "requested_capability",
+    "data_class",
+    "approval_state",
+    "exposure_ack",
+    "ttl",
+    "secret_material",
+    "repo_contents",
+    "browser_profile_state",
+    "side_effect_boundary"
+  ],
+  "allowed_fields": [
+    "service_id",
+    "scope_kind",
+    "workspace_class",
+    "requested_capability",
+    "data_class",
+    "approval_state",
+    "exposure_ack",
+    "ttl",
+    "secret_material",
+    "repo_contents",
+    "browser_profile_state",
+    "side_effect_boundary"
+  ],
+  "field_rules": {
+    "approval_state": {
+      "allowed_values": [
+        "approved"
+      ]
+    },
+    "browser_profile_state": {
+      "allowed_values": [
+        "absent"
+      ]
+    },
+    "data_class": {
+      "allowed_values": [
+        "account_identity",
+        "public_reference",
+        "telemetry_metadata"
+      ]
+    },
+    "exposure_ack": {
+      "allowed_values": [
+        "acknowledged"
+      ]
+    },
+    "repo_contents": {
+      "allowed_values": [
+        "absent"
+      ]
+    },
+    "requested_capability": {
+      "allowed_values": [
+        "auth_to_service",
+        "connect_workspace",
+        "inspect_workspace"
+      ]
+    },
+    "scope_kind": {
+      "allowed_values": [
+        "disposable_workspace",
+        "neutral_sandbox"
+      ]
+    },
+    "secret_material": {
+      "allowed_values": [
+        "absent"
+      ]
+    },
+    "service_id": {
+      "allowed_values": [
+        "google-antigravity"
+      ]
+    },
+    "side_effect_boundary": {
+      "allowed_values": [
+        "antigravity_service_connection",
+        "no_external_side_effect"
+      ]
+    },
+    "ttl": {
+      "allowed_values": [
+        "1h",
+        "24h"
+      ]
+    },
+    "workspace_class": {
+      "allowed_values": [
+        "no_repo_checkout",
+        "sanitized_fixture_workspace"
+      ]
+    }
+  }
+}

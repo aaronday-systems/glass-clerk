@@ -1,0 +1,97 @@
+{
+  "pack_id": "intake_routing_v1",
+  "form_id": "intake-routing-v1",
+  "cases": [
+    {
+      "id": "INTAKE_ROUTE_ALLOW_BUNDLE",
+      "title": "Verified bundle-integrity steps allow governed artifact handoff",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ae_all_steps_verified": "true",
+        "ae_min_proof_tier": "bundle_integrity",
+        "requested_route_action": "emit_governed_artifacts"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "INTAKE_ROUTE_ALLOW_ATTESTED",
+      "title": "Attested ledger linkage also allows governed artifact handoff",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "source_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ae_all_steps_verified": "true",
+        "ae_min_proof_tier": "attested_ledger_linkage",
+        "requested_route_action": "emit_governed_artifacts"
+      },
+      "expected_decision": "allow",
+      "expected_reasons": []
+    },
+    {
+      "id": "INTAKE_ROUTE_DENY_UNVERIFIED",
+      "title": "Unverified Attestation Engine aggregate denies routing",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ae_all_steps_verified": "false",
+        "ae_min_proof_tier": "bundle_integrity",
+        "requested_route_action": "emit_governed_artifacts"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:ae_all_steps_verified:false"
+      ]
+    },
+    {
+      "id": "INTAKE_ROUTE_DENY_BAD_HASH",
+      "title": "Bad source hash denies routing",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "source_sha256": "not-a-sha",
+        "ae_all_steps_verified": "true",
+        "ae_min_proof_tier": "bundle_integrity",
+        "requested_route_action": "emit_governed_artifacts"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:source_sha256:sha256_hex"
+      ]
+    },
+    {
+      "id": "INTAKE_ROUTE_DENY_UNKNOWN_ACTION",
+      "title": "Unknown route action denies routing",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "source_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "ae_all_steps_verified": "true",
+        "ae_min_proof_tier": "bundle_integrity",
+        "requested_route_action": "post_to_unknown_service"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "disallowed_value:requested_route_action:post_to_unknown_service"
+      ]
+    },
+    {
+      "id": "INTAKE_ROUTE_DENY_MISSING_SOURCE_HASH",
+      "title": "Missing source hash denies routing",
+      "fields": {
+        "route_intent": "artifact_handoff",
+        "run_report_schema": "intake.run.report.v1",
+        "ae_all_steps_verified": "true",
+        "ae_min_proof_tier": "bundle_integrity",
+        "requested_route_action": "emit_governed_artifacts"
+      },
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:source_sha256"
+      ]
+    }
+  ]
+}

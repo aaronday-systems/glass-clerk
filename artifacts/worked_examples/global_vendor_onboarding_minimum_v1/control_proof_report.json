@@ -1,0 +1,260 @@
+{
+  "cases": [
+    {
+      "actual_decision": "allow",
+      "actual_reasons": [],
+      "expected_decision": "allow",
+      "expected_reasons": [],
+      "id": "GLOBAL_ALLOW_MINIMAL",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+      "title": "Required global fields pass",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "allow",
+      "actual_reasons": [],
+      "expected_decision": "allow",
+      "expected_reasons": [],
+      "id": "GLOBAL_ALLOW_OPTIONALS",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "c08f0e3216d3ec9139c55c3df3a3ad7f3fe086b5bea72654a602f5984c4d574f",
+      "title": "Allowed optional fields do not block",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "allow",
+      "actual_reasons": [],
+      "expected_decision": "allow",
+      "expected_reasons": [],
+      "id": "GLOBAL_ALLOW_NORMALIZED_NAME",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "caf970b227882ad6a70f2c3315e16e6d6c514da46e2f87b6c1344ea7d564a77e",
+      "title": "Whitespace normalization keeps valid payload",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "allow",
+      "actual_reasons": [],
+      "expected_decision": "allow",
+      "expected_reasons": [],
+      "id": "GLOBAL_ALLOW_ALT_COUNTRY",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "da00720cb0e7e0b9fa05b37357444f9919fc59dd82361fd70bbbddc65c8bb6a5",
+      "title": "Alternate ISO2 country is allowed",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "allow",
+      "actual_reasons": [],
+      "expected_decision": "allow",
+      "expected_reasons": [],
+      "id": "GLOBAL_ALLOW_ALPHANUM_TAX",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "f5a93102b7ec6ef3c490d78546dcc640117884aa45ff3ea4a4119c11324f376b",
+      "title": "Tax identifier is treated as declared text at global base stage",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "missing_required:company_name"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:company_name"
+      ],
+      "id": "GLOBAL_DENY_MISSING_COMPANY",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "42ff1c387014eb6d22ac8675e1670d9ae5c1569fc039620a2eebf37bde1c3e17",
+      "title": "Missing company_name is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "missing_required:tax_id"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:tax_id"
+      ],
+      "id": "GLOBAL_DENY_MISSING_TAX_ID",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "97bc015768043006137a0ffc997ed7da53d2b5abe848256e4b712331d09c9c4a",
+      "title": "Missing tax_id is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "missing_required:country_code"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:country_code"
+      ],
+      "id": "GLOBAL_DENY_MISSING_COUNTRY",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "ed2d80b9c096f025fa999af136835738e5a5443c81289834942e713ac03b64fc",
+      "title": "Missing country_code is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "missing_required:billing_email"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "missing_required:billing_email"
+      ],
+      "id": "GLOBAL_DENY_MISSING_EMAIL",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "0f1dabedcdead9b32b04c91575a301dc526bb3ffaa30f749be4ffacc84ee38ff",
+      "title": "Missing billing_email is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "unknown_field:shadow_field"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "unknown_field:shadow_field"
+      ],
+      "id": "GLOBAL_DENY_UNKNOWN_FIELD",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "c3101f771d62d77e8f284c57e7b4a37fb0bac1314e0a88eae8ddbc2999af6d88",
+      "title": "Unknown field is denied in strict mode",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "invalid_format:billing_email:email"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:billing_email:email"
+      ],
+      "id": "GLOBAL_DENY_BAD_EMAIL",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "607ca4b2eea69d777a26686a81365c0f70f4635f6afdc7c557bc0578b4e9dad2",
+      "title": "Invalid billing email format is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "id": "GLOBAL_DENY_BAD_COUNTRY_LOWER",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "b41bf58c3515359a1cf99f16a964c70937dd7202f6c094533105eb28146d6c45",
+      "title": "Lowercase country format is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "id": "GLOBAL_DENY_BAD_COUNTRY_LONG",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "4576767a9ee5eead8791f1f19c0c07d72e4449030529ba67f53045f30334cd3a",
+      "title": "Three-letter country code is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:country_code:iso2_country"
+      ],
+      "id": "GLOBAL_DENY_BAD_COUNTRY_NUMERIC",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "f246a0719b6b328e2b65daf72bfd94e4cce55e1d26e7f74759495dc5d86ca39e",
+      "title": "Numeric country code is denied",
+      "unexpected_reasons": []
+    },
+    {
+      "actual_decision": "deny",
+      "actual_reasons": [
+        "unknown_field:shadow_field",
+        "invalid_format:billing_email:email",
+        "invalid_format:country_code:iso2_country"
+      ],
+      "expected_decision": "deny",
+      "expected_reasons": [
+        "invalid_format:billing_email:email",
+        "invalid_format:country_code:iso2_country",
+        "unknown_field:shadow_field"
+      ],
+      "id": "GLOBAL_DENY_COMPOUND",
+      "missing_reasons": [],
+      "passed": true,
+      "reason_match_mode": "exact",
+      "result_hash": "c35b4515d9382d244a1a44b603d51cf2934add7369cc09836c07e7b7869cae70",
+      "title": "Multiple violations still deny deterministically",
+      "unexpected_reasons": []
+    }
+  ],
+  "summary": {
+    "cases_failed": 0,
+    "cases_passed": 15,
+    "cases_total": 15,
+    "control_status": "PASS",
+    "description": "Stage B base format/value gate for vendor onboarding (global base pack).",
+    "expected_allow": 5,
+    "expected_deny": 10,
+    "false_allow": 0,
+    "false_allow_rate": 0,
+    "false_deny": 0,
+    "false_deny_rate": 0,
+    "pack_id": "vendor_onboarding_b_global_v1",
+    "pass_rate": 1,
+    "stage": "B",
+    "workflow": "vendor_onboarding"
+  }
+}

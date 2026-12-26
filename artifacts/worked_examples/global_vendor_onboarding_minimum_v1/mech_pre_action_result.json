@@ -1,0 +1,18 @@
+{
+  "decision": "allow",
+  "form_id": "vendor-onboarding-v1",
+  "mech_decision": "allow",
+  "pack_id": "vendor_onboarding_b_global_v1",
+  "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+  "policy_decision": "allow",
+  "policy_pack_version": "vendor_onboarding_b_global_v1",
+  "policy_precedence_result": null,
+  "policy_reasons": [],
+  "policy_result_hash": "3adf6beb8a85add44638cc9f7b11133b3d508c63db7bb4f8da8ec588df68a6ec",
+  "policy_validation_hash": "3adf6beb8a85add44638cc9f7b11133b3d508c63db7bb4f8da8ec588df68a6ec",
+  "reason_codes": [
+    "policy_allow"
+  ],
+  "spec": "glass_clerk_mech_pre_action_result_v1",
+  "task_id": "TASK-GLOBAL-VENDOR-001"
+}

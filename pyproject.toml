@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glass-clerk"
+version = "0.1.1"
+description = "Check forms against written rules and compare agent retries with receipt recovery when reporting fails after a command succeeds."
+keywords = ["form validation", "command execution", "agent retries", "receipt recovery"]
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Aaron Day" }]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["jsonschema>=4.23,<5"]
+
+[project.urls]
+Author = "https://github.com/aaronday-dev"
+
+[project.scripts]
+glass-clerk = "glass_clerk.cli:main"
+glass-clerk-terminal = "glass_clerk.terminal:run_terminal"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+glass_clerk = ["resources/policy_packs/*.json", "resources/control_cases/*.json", "resources/examples/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = [
+    "macos: requires macOS Seatbelt or the macOS worked-example reference",
+    "owner_contract: checks against trusted Attestation Engine or Antigravity Testbench checkouts",
+]

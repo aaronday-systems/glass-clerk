@@ -1,0 +1,81 @@
+name: mech-control-gate
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mech-control-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node for browser tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install MECH
+        run: python -m pip install . pytest
+
+      - name: Install-path smoke checks
+        run: |
+          glass-clerk -h
+          ./bin/glass-clerk -h
+          python -m glass_clerk.cli -h
+
+      - name: MECH control gate
+        run: |
+          artifact_dir="$(mktemp -d)"
+          envelope=demo/mech_task_envelope_vendor_onboarding_b_global_v1.json
+          action="echo side-effect"
+          ./bin/glass-clerk control-proof \
+            --cases-file demo/control_cases_vendor_onboarding_b_global_v1.json \
+            --output-json "$artifact_dir/control_proof_report.json" \
+            --output-md "$artifact_dir/control_proof_report.md" \
+            --output-kpi-json "$artifact_dir/kpi_dashboard.json"
+          ./bin/glass-clerk mech-shadow \
+            --envelope-json "$envelope" \
+            --control-proof-report-json "$artifact_dir/control_proof_report.json" \
+            --output-pre-action-json "$artifact_dir/mech_pre_action_result.json" \
+            --output-verification-json "$artifact_dir/mech_verification_result.json" \
+            --output-action-wrapper-json "$artifact_dir/action.json" \
+            --output-bound-bundle-json "$artifact_dir/mech_bound_bundle.json" \
+            --action-cmd "$action" \
+            --enforce-blocking \
+            --command-policy explicit \
+            --allowed-command "$action" \
+            --require-control-proof-artifact
+          ./bin/glass-clerk mech-gate \
+            --bundle-json "$artifact_dir/mech_bound_bundle.json" \
+            --trusted-envelope-json "$envelope" \
+            --trusted-action-result-json "$artifact_dir/action.json" \
+            --allowed-command "$action" \
+            > "$artifact_dir/mech_gate_summary.json"
+          jq -e '.side_effect_authorized == true and .observed_pack_id == "vendor_onboarding_b_global_v1"' "$artifact_dir/mech_gate_summary.json"
+
+      - name: Portable tests against installed package
+        run: python -m pytest -q -o pythonpath= -m "not macos and not owner_contract"
+
+  macos-checks:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install MECH
+        run: python -m pip install . pytest
+      - name: Seatbelt checkout and macOS reference evidence
+        run: python -m pytest -q -o pythonpath= -m macos

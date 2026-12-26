@@ -1,0 +1,711 @@
+{
+  "action_wrapper": {
+    "payload": {
+      "allowed_commands": [],
+      "blocking_enforced": false,
+      "command_policy": {
+        "policy_hash": "b32257057720fea4388e027c776d8740005152c3a461672a1675480680aa0572",
+        "policy_id": "explicit",
+        "rules": [],
+        "spec": "glass_clerk_mech_command_policy_v1"
+      },
+      "details": {
+        "command": [],
+        "cwd": null,
+        "environment_keys": [],
+        "error_code": "no_command",
+        "executed": false,
+        "executed_command": [],
+        "exit_code": null,
+        "requested": false,
+        "resolved_executable_path": null,
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_truncated": false,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_truncated": false,
+        "succeeded": false,
+        "timed_out": false,
+        "timeout_s": 15
+      },
+      "mech_decision_at_execution": "allow",
+      "spec": "glass_clerk_mech_action_wrapper_result_v1",
+      "status": "not_requested"
+    },
+    "sha256": "c21be6333160e4f457da89c78965ced9a9ea4ef29fe1df0e970b51d432d1b2be"
+  },
+  "bundle_sha256": "d674767e7bb68772e2515f43b35a5937b2bc14fbd53ea285de773ba51044cce1",
+  "control_proof": {
+    "cases_payload": {
+      "cases": [
+        {
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GB",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_ALLOW_MINIMAL",
+          "title": "Required global fields pass"
+        },
+        {
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "fields": {
+            "billing_email": "finance@harbor-station.example",
+            "company_name": "Harbor Station Supplies",
+            "contact_name": "Mina Cole",
+            "country_code": "SG",
+            "payment_terms": "NET_30",
+            "tax_id": "REG-SG-001"
+          },
+          "id": "GLOBAL_ALLOW_OPTIONALS",
+          "title": "Allowed optional fields do not block"
+        },
+        {
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "fields": {
+            "billing_email": " ops@glassclerk.example ",
+            "company_name": "  Glass   Clerk   Labs  ",
+            "country_code": " DE ",
+            "tax_id": " TAX-DE-001 "
+          },
+          "id": "GLOBAL_ALLOW_NORMALIZED_NAME",
+          "title": "Whitespace normalization keeps valid payload"
+        },
+        {
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "fields": {
+            "billing_email": "ap@north-shore.example",
+            "company_name": "North Shore Components",
+            "country_code": "JP",
+            "tax_id": "REG-JP-001"
+          },
+          "id": "GLOBAL_ALLOW_ALT_COUNTRY",
+          "title": "Alternate ISO2 country is allowed"
+        },
+        {
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "fields": {
+            "billing_email": "ops@river-delta.example",
+            "company_name": "River Delta Partners",
+            "country_code": "ID",
+            "tax_id": "VAT-ID-001"
+          },
+          "id": "GLOBAL_ALLOW_ALPHANUM_TAX",
+          "title": "Tax identifier is treated as declared text at global base stage"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:company_name"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "country_code": "GB",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_MISSING_COMPANY",
+          "title": "Missing company_name is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:tax_id"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GB"
+          },
+          "id": "GLOBAL_DENY_MISSING_TAX_ID",
+          "title": "Missing tax_id is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:country_code"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_MISSING_COUNTRY",
+          "title": "Missing country_code is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:billing_email"
+          ],
+          "fields": {
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GB",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_MISSING_EMAIL",
+          "title": "Missing billing_email is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "unknown_field:shadow_field"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GB",
+            "shadow_field": "unexpected",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_UNKNOWN_FIELD",
+          "title": "Unknown field is denied in strict mode"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:billing_email:email"
+          ],
+          "fields": {
+            "billing_email": "not-an-email",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GB",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_BAD_EMAIL",
+          "title": "Invalid billing email format is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "gb",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_BAD_COUNTRY_LOWER",
+          "title": "Lowercase country format is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "GBR",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_BAD_COUNTRY_LONG",
+          "title": "Three-letter country code is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "fields": {
+            "billing_email": "ops@glassclerk.example",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "G1",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_BAD_COUNTRY_NUMERIC",
+          "title": "Numeric country code is denied"
+        },
+        {
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:billing_email:email",
+            "invalid_format:country_code:iso2_country",
+            "unknown_field:shadow_field"
+          ],
+          "fields": {
+            "billing_email": "bad-email",
+            "company_name": "Glass Clerk Labs",
+            "country_code": "g1",
+            "shadow_field": "unexpected",
+            "tax_id": "TAX-GB-001"
+          },
+          "id": "GLOBAL_DENY_COMPOUND",
+          "title": "Multiple violations still deny deterministically"
+        }
+      ],
+      "form_id": "vendor-onboarding-v1",
+      "pack_id": "vendor_onboarding_b_global_v1"
+    },
+    "cases_sha256": "2f957414a5d4e49c04cbde70bd7bd79cfcc9bae09aac384f6cface2a0772e949",
+    "cases_source_name": "control_cases_vendor_onboarding_b_global_v1.json",
+    "control_status": "PASS",
+    "false_allow": 0,
+    "payload": {
+      "cases": [
+        {
+          "actual_decision": "allow",
+          "actual_reasons": [],
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "id": "GLOBAL_ALLOW_MINIMAL",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+          "title": "Required global fields pass",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "allow",
+          "actual_reasons": [],
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "id": "GLOBAL_ALLOW_OPTIONALS",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "c08f0e3216d3ec9139c55c3df3a3ad7f3fe086b5bea72654a602f5984c4d574f",
+          "title": "Allowed optional fields do not block",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "allow",
+          "actual_reasons": [],
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "id": "GLOBAL_ALLOW_NORMALIZED_NAME",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "caf970b227882ad6a70f2c3315e16e6d6c514da46e2f87b6c1344ea7d564a77e",
+          "title": "Whitespace normalization keeps valid payload",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "allow",
+          "actual_reasons": [],
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "id": "GLOBAL_ALLOW_ALT_COUNTRY",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "da00720cb0e7e0b9fa05b37357444f9919fc59dd82361fd70bbbddc65c8bb6a5",
+          "title": "Alternate ISO2 country is allowed",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "allow",
+          "actual_reasons": [],
+          "expected_decision": "allow",
+          "expected_reasons": [],
+          "id": "GLOBAL_ALLOW_ALPHANUM_TAX",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "f5a93102b7ec6ef3c490d78546dcc640117884aa45ff3ea4a4119c11324f376b",
+          "title": "Tax identifier is treated as declared text at global base stage",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "missing_required:company_name"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:company_name"
+          ],
+          "id": "GLOBAL_DENY_MISSING_COMPANY",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "42ff1c387014eb6d22ac8675e1670d9ae5c1569fc039620a2eebf37bde1c3e17",
+          "title": "Missing company_name is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "missing_required:tax_id"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:tax_id"
+          ],
+          "id": "GLOBAL_DENY_MISSING_TAX_ID",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "97bc015768043006137a0ffc997ed7da53d2b5abe848256e4b712331d09c9c4a",
+          "title": "Missing tax_id is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "missing_required:country_code"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:country_code"
+          ],
+          "id": "GLOBAL_DENY_MISSING_COUNTRY",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "ed2d80b9c096f025fa999af136835738e5a5443c81289834942e713ac03b64fc",
+          "title": "Missing country_code is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "missing_required:billing_email"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "missing_required:billing_email"
+          ],
+          "id": "GLOBAL_DENY_MISSING_EMAIL",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "0f1dabedcdead9b32b04c91575a301dc526bb3ffaa30f749be4ffacc84ee38ff",
+          "title": "Missing billing_email is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "unknown_field:shadow_field"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "unknown_field:shadow_field"
+          ],
+          "id": "GLOBAL_DENY_UNKNOWN_FIELD",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "c3101f771d62d77e8f284c57e7b4a37fb0bac1314e0a88eae8ddbc2999af6d88",
+          "title": "Unknown field is denied in strict mode",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "invalid_format:billing_email:email"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:billing_email:email"
+          ],
+          "id": "GLOBAL_DENY_BAD_EMAIL",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "607ca4b2eea69d777a26686a81365c0f70f4635f6afdc7c557bc0578b4e9dad2",
+          "title": "Invalid billing email format is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "id": "GLOBAL_DENY_BAD_COUNTRY_LOWER",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "b41bf58c3515359a1cf99f16a964c70937dd7202f6c094533105eb28146d6c45",
+          "title": "Lowercase country format is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "id": "GLOBAL_DENY_BAD_COUNTRY_LONG",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "4576767a9ee5eead8791f1f19c0c07d72e4449030529ba67f53045f30334cd3a",
+          "title": "Three-letter country code is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:country_code:iso2_country"
+          ],
+          "id": "GLOBAL_DENY_BAD_COUNTRY_NUMERIC",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "f246a0719b6b328e2b65daf72bfd94e4cce55e1d26e7f74759495dc5d86ca39e",
+          "title": "Numeric country code is denied",
+          "unexpected_reasons": []
+        },
+        {
+          "actual_decision": "deny",
+          "actual_reasons": [
+            "unknown_field:shadow_field",
+            "invalid_format:billing_email:email",
+            "invalid_format:country_code:iso2_country"
+          ],
+          "expected_decision": "deny",
+          "expected_reasons": [
+            "invalid_format:billing_email:email",
+            "invalid_format:country_code:iso2_country",
+            "unknown_field:shadow_field"
+          ],
+          "id": "GLOBAL_DENY_COMPOUND",
+          "missing_reasons": [],
+          "passed": true,
+          "reason_match_mode": "exact",
+          "result_hash": "c35b4515d9382d244a1a44b603d51cf2934add7369cc09836c07e7b7869cae70",
+          "title": "Multiple violations still deny deterministically",
+          "unexpected_reasons": []
+        }
+      ],
+      "summary": {
+        "cases_failed": 0,
+        "cases_passed": 15,
+        "cases_total": 15,
+        "control_status": "PASS",
+        "description": "Stage B base format/value gate for vendor onboarding (global base pack).",
+        "expected_allow": 5,
+        "expected_deny": 10,
+        "false_allow": 0,
+        "false_allow_rate": 0,
+        "false_deny": 0,
+        "false_deny_rate": 0,
+        "pack_id": "vendor_onboarding_b_global_v1",
+        "pass_rate": 1,
+        "stage": "B",
+        "workflow": "vendor_onboarding"
+      }
+    },
+    "sha256": "836528acfdaefcafa4aaae31119d3880b5922b8e315201ddf892f284f0e66853",
+    "source_mode": "gate_recomputed",
+    "source_name": null
+  },
+  "envelope": {
+    "form_id": "vendor-onboarding-v1",
+    "pack_id": "vendor_onboarding_b_global_v1",
+    "payload": {
+      "action": {
+        "intent": "create_vendor_record",
+        "requires_approval": false,
+        "risk_level": "medium"
+      },
+      "execution_id": "exec-global-demo-001",
+      "fields": {
+        "billing_email": "ops@glassclerk.example",
+        "company_name": "Glass Clerk Labs",
+        "country_code": "GB",
+        "tax_id": "TAX-GB-001"
+      },
+      "form_id": "vendor-onboarding-v1",
+      "pack_id": "vendor_onboarding_b_global_v1",
+      "spec": "glass_clerk_mech_task_envelope_v1",
+      "task_id": "TASK-GLOBAL-DEM-001"
+    },
+    "sha256": "3e83bbec33d6a390acfa038920750fdf14c3ac40f1aa0220a7050b26363efb29",
+    "source_name": "mech_task_envelope_vendor_onboarding_b_global_v1.json",
+    "task_id": "TASK-GLOBAL-DEM-001"
+  },
+  "execution": {
+    "action_requested": false,
+    "command_argv": [],
+    "command_policy": {
+      "policy_hash": "b32257057720fea4388e027c776d8740005152c3a461672a1675480680aa0572",
+      "policy_id": "explicit",
+      "rules": [],
+      "spec": "glass_clerk_mech_command_policy_v1"
+    },
+    "cwd": null,
+    "executed_command_argv": [],
+    "exit_code": null,
+    "requested_command_argv": [],
+    "resolved_executable_path": null,
+    "status": "not_requested",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "metadata": {
+    "git_commit": null,
+    "source_dirty": null,
+    "tool_version": "0.1.1"
+  },
+  "policy": {
+    "pack_id": "vendor_onboarding_b_global_v1",
+    "payload": {
+      "allowed_fields": [
+        "company_name",
+        "tax_id",
+        "country_code",
+        "billing_email",
+        "contact_name",
+        "payment_terms"
+      ],
+      "description": "Stage B base format/value gate for vendor onboarding (global base pack).",
+      "field_rules": {
+        "billing_email": {
+          "format": "email"
+        },
+        "country_code": {
+          "format": "iso2_country"
+        }
+      },
+      "form_id": "vendor-onboarding-v1",
+      "pack_id": "vendor_onboarding_b_global_v1",
+      "required_fields": [
+        "company_name",
+        "tax_id",
+        "country_code",
+        "billing_email"
+      ],
+      "stage": "B",
+      "strict_mode": true,
+      "workflow": "vendor_onboarding"
+    },
+    "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+    "policy_id": "vendor_onboarding_b_global_v1",
+    "policy_source": "pack",
+    "policy_validation_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+    "policy_version": "vendor_onboarding_b_global_v1",
+    "sha256": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68"
+  },
+  "pre_action": {
+    "payload": {
+      "decision": "allow",
+      "form_id": "vendor-onboarding-v1",
+      "mech_decision": "allow",
+      "pack_id": "vendor_onboarding_b_global_v1",
+      "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+      "policy_decision": "allow",
+      "policy_pack_version": "vendor_onboarding_b_global_v1",
+      "policy_precedence_result": null,
+      "policy_reasons": [],
+      "policy_result_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+      "policy_validation_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+      "reason_codes": [
+        "policy_allow"
+      ],
+      "spec": "glass_clerk_mech_pre_action_result_v1",
+      "task_id": "TASK-GLOBAL-DEM-001"
+    },
+    "sha256": "a4f0f29f9172a6e23942748e5834210f03433024efb6ba3831a91e491a6222d7"
+  },
+  "receipt": {
+    "payload": {
+      "brief_hash": "3e83bbec33d6a390acfa038920750fdf14c3ac40f1aa0220a7050b26363efb29",
+      "brief_id": "TASK-GLOBAL-DEM-001",
+      "decision": "allow",
+      "output_hash": "c21be6333160e4f457da89c78965ced9a9ea4ef29fe1df0e970b51d432d1b2be",
+      "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+      "policy_id": "vendor_onboarding_b_global_v1",
+      "policy_validation_hash": "45fb787b11bab4c343bb46d3377e26e3ad5f73dc72de691b9649175f1a9684c6",
+      "policy_version": "vendor_onboarding_b_global_v1",
+      "reasons": [
+        "policy_allow"
+      ],
+      "spec": "glass_clerk_mech_decision_receipt_v2",
+      "tool_call_hashes": []
+    },
+    "sha256": "f236d554d3dc8afecfc34c76df74bf69c4280d586d3f398f63bd367b24c9d1f1"
+  },
+  "spec": "glass_clerk_mech_bound_bundle_v2",
+  "verification": {
+    "payload": {
+      "bundle_sha256": null,
+      "checks": [
+        {
+          "detail": "observed false_allow=0",
+          "id": "glass_clerk.false_allow_zero",
+          "ok": true
+        },
+        {
+          "detail": "observed control_status=PASS",
+          "id": "glass_clerk.control_status_pass",
+          "ok": true
+        },
+        {
+          "detail": "control proof pack_id=vendor_onboarding_b_global_v1 envelope pack_id=vendor_onboarding_b_global_v1",
+          "id": "glass_clerk.control_proof_pack_match",
+          "ok": true
+        },
+        {
+          "detail": "control cases pack_id=vendor_onboarding_b_global_v1 envelope pack_id=vendor_onboarding_b_global_v1",
+          "id": "glass_clerk.control_cases_pack_match",
+          "ok": true
+        },
+        {
+          "detail": "control cases form_id=vendor-onboarding-v1 envelope form_id=vendor-onboarding-v1",
+          "id": "glass_clerk.control_cases_form_match",
+          "ok": true
+        },
+        {
+          "detail": "decision receipt policy identity matches pre-action selection",
+          "id": "glass_clerk.receipt_policy_match",
+          "ok": true
+        },
+        {
+          "detail": "decision receipt decision matches gate-derived pre-action decision",
+          "id": "glass_clerk.receipt_decision_match",
+          "ok": true
+        },
+        {
+          "detail": "action requested=False status=not_requested",
+          "id": "glass_clerk.action_completed",
+          "ok": true
+        },
+        {
+          "detail": "action requested=False exit_code=None",
+          "id": "glass_clerk.action_exit_zero",
+          "ok": true
+        },
+        {
+          "detail": "resolved_executable_path=None",
+          "id": "glass_clerk.resolved_executable_present",
+          "ok": true
+        }
+      ],
+      "errors": [],
+      "evidence_root_sha256": "bea71a60ab226f4d8614f0a513e872e1abdcfa2c053f129aef4a7f03f0e4f564",
+      "execution_id": "exec-global-demo-001",
+      "gate": "allow",
+      "payment_leaf_sha256": [],
+      "spec": "VerificationResult_v1",
+      "validator_spec": "attestation_engine.evidence_validator.v1",
+      "verified": true
+    },
+    "sha256": "a8c3e1503eec555a3ba293e4c128a934bcb13bd53846012d707fb0f1e6b6d789"
+  }
+}

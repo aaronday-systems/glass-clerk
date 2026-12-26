@@ -1,0 +1,20 @@
+{
+  "spec": "glass_clerk_mech_task_envelope_v1",
+  "task_id": "TASK-INTAKE-ROUTE-001",
+  "execution_id": "exec-intake-route-001",
+  "form_id": "intake-routing-v1",
+  "pack_id": "intake_routing_v1",
+  "fields": {
+    "route_intent": "artifact_handoff",
+    "run_report_schema": "intake.run.report.v1",
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ae_all_steps_verified": "true",
+    "ae_min_proof_tier": "bundle_integrity",
+    "requested_route_action": "emit_governed_artifacts"
+  },
+  "action": {
+    "intent": "emit_governed_artifacts",
+    "risk_level": "medium",
+    "requires_approval": false
+  }
+}

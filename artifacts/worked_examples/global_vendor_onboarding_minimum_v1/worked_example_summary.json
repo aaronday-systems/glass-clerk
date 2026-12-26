@@ -1,0 +1,78 @@
+{
+  "action_wrapper": {
+    "command": [
+      "echo",
+      "create_vendor_record"
+    ],
+    "command_policy_hash": "97c4b8555210f34ff19b7bce605ddbb6770f788618e7c0f095bfa871d2029838",
+    "command_policy_id": "explicit",
+    "path": "action_wrapper_result.json",
+    "resolved_executable_path": "/bin/echo",
+    "status": "succeeded"
+  },
+  "artifacts_dir": ".",
+  "bound_bundle": {
+    "bundle_sha256": "bea10b0618c0ee8e540bf0dced8f67c1682aa30b4df253c87512a083c3067e05",
+    "path": "mech_bound_bundle.json",
+    "verification_gate": "allow"
+  },
+  "control_proof": {
+    "cases_total": 15,
+    "control_proof_sha256": "836528acfdaefcafa4aaae31119d3880b5922b8e315201ddf892f284f0e66853",
+    "control_status": "PASS",
+    "false_allow": 0,
+    "false_deny": 0,
+    "path": "control_proof_report.json"
+  },
+  "decision_receipt": {
+    "decision": "allow",
+    "output_hash": "50c7a6056e82953c38b4058c49eadb5ced266649f27bf5fa2f0fbb41192cb7f7",
+    "path": "decision_receipt.json",
+    "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+    "policy_validation_hash": "3adf6beb8a85add44638cc9f7b11133b3d508c63db7bb4f8da8ec588df68a6ec"
+  },
+  "global_posture": {
+    "base_scope": "global",
+    "regional_overlays": [
+      "AU",
+      "US"
+    ],
+    "statement": "The worked example is framed from the global base contract; AU and US remain explicit regional overlays in the repo's sample pack set."
+  },
+  "input_envelope": {
+    "envelope_sha256": "966d468359fdeeba2616515a2d698be555f3fb20584aef26b791342c4ff57442",
+    "path": "input_envelope.json"
+  },
+  "limits": [
+    "No live registry or sanctions lookup is implemented.",
+    "No bank-account verification is implemented.",
+    "The side effect is a deterministic placeholder command, not a production vendor write."
+  ],
+  "mech_gate": {
+    "exit_code": 0,
+    "gate_decision": "PASS",
+    "path": "mech_gate_summary.json",
+    "reason_code": "PASS"
+  },
+  "pre_action": {
+    "mech_decision": "allow",
+    "path": "mech_pre_action_result.json",
+    "policy_artifact_hash": "97d4c61696b23c51d8022b138643bf69db3f61ced09b8621e40d66ac503c2d68",
+    "policy_decision": "allow",
+    "policy_pack_version": "vendor_onboarding_b_global_v1",
+    "policy_validation_hash": "3adf6beb8a85add44638cc9f7b11133b3d508c63db7bb4f8da8ec588df68a6ec",
+    "reason_codes": [
+      "policy_allow"
+    ]
+  },
+  "scenario_id": "global_vendor_onboarding_minimum_v1",
+  "scenario_title": "Minimum realistic global vendor onboarding",
+  "spec": "glass_clerk_worked_example_global_vendor_onboarding_v1",
+  "verification": {
+    "bundle_sha256": null,
+    "gate": "allow",
+    "path": "verification_result.json",
+    "validator_spec": "attestation_engine.evidence_validator.v1",
+    "verified": true
+  }
+}
