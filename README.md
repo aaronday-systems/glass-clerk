@@ -2,6 +2,18 @@
 
 Glass Clerk checks a form against written rules before submission. It returns `allow` or `deny` and names each problem it finds. It began with supplier forms in February 2026. The assumption was that sending a good form back costs less than letting a bad record into the vendor system.
 
+**Maintenance and support:** I’m releasing this software as it stands. I’m not committing to maintain it, fix bugs, provide updates or offer support.
+
+## What Glass Clerk is not
+
+**An `allow` means the form met the written rules, not that the facts are true or the transaction makes sense.** For example, `ZZ` passes a country rule that asks only for two uppercase letters.
+
+- Glass Clerk is not a general-purpose sandbox. A gate can report `PASS` because it verified a refusal. That is not permission to run a command.
+- It does not prevent duplicate actions. A command can succeed even when saving its receipt fails. Check the destination before retrying.
+- The separate file delivery example checks that the approved bytes reached the chosen path. It cannot tell whether the contents are correct or guarantee that the file stays unchanged. It relies on a trusted controller and operating system and cannot stop an agent that has another way to write there.
+
+## From forms to commands
+
 On 13 February the project grew from checking forms to controlling the commands that act on them. By December that raised a question for agents: **The tool exited with an error, but the vendor is already in the import queue. Should you retry?**
 
 A nonzero exit code from a tool doesn’t mean the command it ran had no effect. In the [runnable example](examples/vendor-onboarding/README.md), retrying adds the same vendor twice. Glass Clerk reports the command outcome separately from the error that prevented it from saving the receipt. The second scripted caller checks the queue and recovers the receipt without repeating the command.
