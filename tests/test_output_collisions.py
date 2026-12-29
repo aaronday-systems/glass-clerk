@@ -10,6 +10,7 @@ import sys
 import pytest
 
 from glass_clerk.control_proof import run_control_proof
+from glass_clerk.output_paths import validate_output_paths
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,18 @@ def test_shadow_rejects_before_action_or_any_output(tmp_path, evidence, output, 
         args += [f"--output-{name}-json", link if name == output else tmp_path / "out" / name]
     rejected(tmp_path, args, evidence.values())
     assert not (tmp_path / "out").exists()
+
+
+def test_existing_output_is_allowed_unless_it_aliases_an_input(tmp_path):
+    source = tmp_path / "input.json"
+    output = tmp_path / "output.json"
+    source.write_text("original")
+    output.write_text("previous result")
+
+    validate_output_paths([output], inputs=[source])
+    assert output.read_text() == "previous result"
+    with pytest.raises(ValueError, match="output must be distinct"):
+        validate_output_paths([source], inputs=[source])
 
 
 def test_distinct_outputs_execute_once_and_adapter_preserves_replayed_bundle(tmp_path, evidence):

@@ -49,6 +49,22 @@ test("the browser opens the global base pack on startup", async () => {
   await settle();
 });
 
+test("the browser agrees with the global vendor cases on decisions and reasons", async () => {
+  const { cases } = require("../demo/control_cases_vendor_onboarding_b_global_v1.json");
+  const f = fixture();
+  f.finish();
+  await settle();
+
+  for (const sample of cases) {
+    f.edit("fields", JSON.stringify(sample.fields));
+    await f.context.runValidation();
+    assert.equal(f.state(), "current", sample.id);
+    const { decision, reasons } = f.result().result;
+    assert.equal(decision, sample.expected_decision, sample.id);
+    assert.deepEqual(reasons.toSorted(), sample.expected_reasons.toSorted(), sample.id);
+  }
+});
+
 test("late pack load cannot overwrite manual controls or newer manual result", async () => {
   const f = fixture();
   // A click while initial policy loading is pending must share the same fetch.
